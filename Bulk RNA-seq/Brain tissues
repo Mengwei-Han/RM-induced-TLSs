@@ -104,7 +104,7 @@ CR_fit <- eBayes(CR_fit)
 CR_Dif <- topTable(CR_fit, coef = 2, adjust = "fdr", number = Inf)
 
 CR_Dif$significant <- "stable"
-CR_Dif$significant[CR_Dif$logFC >= log2(1.5) & CR_Dif$ue < 0.05] <- "up"
+CR_Dif$significant[CR_Dif$logFC >= log2(1.5) & CR_Dif$P.Value < 0.05] <- "up"
 CR_Dif$significant[CR_Dif$logFC <= (-log2(1.5)) & CR_Dif$P.Value < 0.05] <- "down"
 
 p_CR <- ggplot(CR_Dif,aes(logFC,-1*log10(P.Value)))+
@@ -215,7 +215,7 @@ ggplot(selected.down_CRM,
        aes(RichFactor,fct_reorder(factor(Description),RichFactor),fill=pvalue))+
   geom_bar(stat="identity",width = 0.8)+
   scale_fill_gradient(low = "darkorange4",high = "#B9a98d")+
-  labs(x="RichFactor",y="GO term",title="GO enrichment of up_CRM regulated genes")+
+  labs(x="RichFactor",y="GO term",title="GO enrichment of down_CRM regulated genes")+
   theme_classic()
 
 # Heatmap of mean expression levels for genes significantly upregulated in the R@M group compared to control (Fig. 4e) ##############
@@ -335,6 +335,7 @@ p_Protumorigenic_molecules <- pheatmap(Protumorigenic_molecules,
                                       cellheight =8)
 
 # GSEA of differentially expressed genes in R@M vs. control, demonstrating the Th17 cell differentiation pathway (Fig. 4l) #########
+Dif_ID <- bitr(rownames(CMN_Dif), fromType = "SYMBOL", toType = "ENTREZID", OrgDb = "org.Mm.eg.db")
 FC.Dif_ID <- merge(CRM_Dif,Dif_ID,by.x=0, by.y=1)
 FC.Dif_ID <- FC.Dif_ID[order(FC.Dif_ID$logFC, decreasing = T),]
 genelist <- FC.Dif_ID$logFC
