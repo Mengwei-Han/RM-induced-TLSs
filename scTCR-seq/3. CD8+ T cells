@@ -5,7 +5,7 @@ library(scRepertoire)
 library(ggplot2)
 library(ComplexUpset)
 
-# Integration of scRNA-seq and scTCR-seq data for CD4+ T cells
+# Integration of scRNA-seq and scTCR-seq data for CD8+ T cells
 CD8 <- readRDS("CD8.rds") # Derived from scRNA-seq 3.CD8+ T cells
 combined_tcr <- readRDS("combined_tcr.rds") # Derived from scTCR-seq 1.Data integration
 CD8.TCR <- combineExpression(combined_tcr,
