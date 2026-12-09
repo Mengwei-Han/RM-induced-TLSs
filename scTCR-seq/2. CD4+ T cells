@@ -26,7 +26,7 @@ ggplot(plot_df, aes(x = UMAP_1, y = UMAP_2, color = clonalProportion)) +
   geom_point(alpha = 1, size = 1) + 
   scale_color_gradientn(
     colors = c("grey90", "red3", "darkred"),
-    values = scales::rescale(c(0, 0.5, 1))  # 让红色在较高的值才出现
+    values = scales::rescale(c(0, 0.5, 1)) 
   ) +
   facet_wrap(~orig.ident, ncol = 2)+
   theme_classic() 
