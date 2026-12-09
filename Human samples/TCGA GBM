@@ -1,8 +1,6 @@
 # Load required libraries
 library(jsonlite)
 library(tidyverse)
-library(patchwork)
-library(readxl)
 library(ggplot2)
 
 # Expression matrix construction and quality control
@@ -49,7 +47,7 @@ filtered_expr_matrix <- expr.matrix[rowSums(expr.matrix < 0.01) < ncol(expr.matr
 #Logic: Keep genes expressed (>= 0.01) in at least 5% of the total cohort
 expr=filtered_expr_matrix
 
-# Spearman correlation analysis of target gene expression with three TLS signature scores (Fig. 1c) ###################
+# Spearman correlation analysis of target gene expression with three TLS signature scores (Fig. 1d) ###################
 Sig1 <- c("CCL2","CCL3","CCL4","CCL5","CCL8","CCL18",
           "CCL19","CCL21","CXCL9","CXCL10","CXCL11","CXCL13")
 
