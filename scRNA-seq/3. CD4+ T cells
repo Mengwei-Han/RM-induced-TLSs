@@ -43,7 +43,7 @@ cell_color <- c( "#3AB7BC", "#2672A7","#659E33", "#CD5D14", "#DBA514",
               "#D3221E", "#C5AED0", "#ACD286", "#A2C7DB")
 DimPlot(CD4, reduction = "umap", pt.size = 0.5,cols=cell_color)
 
-# Dot plot showing the expression of canonical marker genes across clusters (Fig. 6b) ###############################################
+# Dot plot showing the expression of canonical marker genes across clusters (Fig. 6d) ###############################################
 marker_gene <- c("Cxcr5","Ccr7","Sell","Slamf6", "Tcf7", "S1pr1",  "Il7r",
               "Nkg7",  "Ccl5","Gzmk","Gzmb","Runx3","Tbx21","Ifng",
               "Pdcd1","Lag3","Havcr2","Ctla4","Tox", "Bhlhe40","Cxcr6",  "Itga1", 
@@ -199,7 +199,7 @@ ggplot(all_deg_df, aes(x = cluster, y = avg_log2FC, color = group)) +
   scale_y_continuous(breaks = seq(-2, 2, by = 0.5))+
   scale_x_discrete(limits = c("Tn","Tem","Trm","Trm/Th1","Tfh/Th1", "Th17","Treg","ISG Th","blood Tcm"))
 
-# Violin plot show the expresion of Ifng, Ltb, Tnf and Gzmb in clusters across the four groups (Fis. S7c) ##########################
+# Violin plot show the expresion of Ifng, Ltb, Tnf and Gzmb in clusters across the four groups (Fis. S9c) ##########################
 Idents(CD4) <- "celltype"
 CD4$orig.ident <- factor(CD4$orig.ident, levels = c("C", "MP", "RM", "RMP"))
 p_Ifng <- VlnPlot(CD4, 
