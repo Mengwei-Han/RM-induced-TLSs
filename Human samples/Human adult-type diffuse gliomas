@@ -61,17 +61,33 @@ plot <- ggplot(top15, aes(x = NES, y = Description)) +
        color = "P value")
 
 # Expression Profiling of Th17/ILC3 Signature Genes (Fig. 1b) ######################################################################
-Th17_all <- expr.TPM[c("AHR","STAT3","TGFB1","RARA",
-                    "TGFBR2","IRF4","NFATC1","NFATC2","IL6","IL2RB",
-                    "IL21R","IL2RG","CD3E","CD4","RUNX1",
-                    "RORC","LTB","IL17RA","IL1R1","IL1B"),]
+Th17_all <- expr.TPM[c("STAT3","TGFB1","RARA",
+                       "TGFBR2","IRF4","NFATC2","IL2RB",
+                       "IL21R","CD3E","RUNX1",
+                       "IL1R1","IL7R"),]
 Th17_all <- as.matrix(Th17_all)
-metadata2 <- metadata[,c(2,3,4,5,6,8)]
-plot_Th17 <- pheatmap(Th17_all,
-                       name = "Th17_associated genes", 
-                       scale = "row", 
-                       color = colorRampPalette(c("blue","floralwhite", "firebrick3"))(100),
-                       show_rownames = TRUE,
-                       cluster_rows = T,
-                       cluster_cols = T,
-                       annotation_col = metadata2)
+
+control_samples <- rownames(metadata)[group == "control"]
+tls_samples     <- rownames(metadata)[group == "TLS"]
+mat_control <- Th17_all[, control_samples, drop = FALSE]
+mat_tls     <- Th17_all[, tls_samples, drop = FALSE]
+hclust_control <- hclust(dist(t(mat_control)), method = "complete")
+hclust_tls     <- hclust(dist(t(mat_tls)), method = "complete")
+mat_control_sorted <- mat_control[, hclust_control$order]
+mat_tls_sorted     <- mat_tls[, hclust_tls$order]
+Th17_all_clustered <- cbind(mat_control_sorted, mat_tls_sorted)
+
+metadata2 <- metadata[colnames(Th17_all_clustered), c(2, 3, 4, 5, 6, 8)]
+
+plot_Th17 <- pheatmap(Th17_all_clustered,
+                      name = "Th17_associated genes", 
+                      scale = "row", 
+                      color = colorRampPalette(c("blue", "floralwhite", "firebrick3"))(100),
+                      show_rownames = TRUE,
+                      cluster_rows = TRUE,
+                      cluster_cols = FALSE,          
+                      annotation_col = metadata2,
+                      gaps_col = ncol(mat_control_sorted))
+
+# Expression of RORC (Fig. 1c)
+RORC_expr <- as.numeric(expr.TPM["RORC", ]) ###########################################################################################
